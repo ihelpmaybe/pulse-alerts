@@ -5,39 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#000000" />
-  <style>html,body{background:#000}</style>
-  <title>Pulse alerts — copy folder</title>
+  <style>html,body{background:#000;color:#e8eaed;margin:0}</style>
+  <title>Pulse alerts — self-host Telegram pings</title>
   <meta name="description" content="Self-host Telegram alerts for big PulseX / HEX swaps. MIT. Not financial advice." />
   <style>
-    :root { color-scheme: dark; --bg:#000; --fg:#e8eaed; --muted:#9aa0a6; --acc:#6dcf8a; --line:#2a2f36; }
-    body { margin: 0; font: 16px/1.5 system-ui, Segoe UI, sans-serif; background: var(--bg); color: var(--fg); }
-    main { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-    h1 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+    :root { color-scheme: dark; --bg:#000; --fg:#e8eaed; --muted:#9aa0a6; --acc:#6dcf8a; --line:#2a2f36; --panel:#0c0f13; }
+    body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); }
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+      display: grid;
+      gap: 1.25rem 2rem;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .brand { grid-column: 1 / -1; }
+    .tag { color: var(--acc); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 0.4rem; }
+    h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 0.4rem; letter-spacing: -0.02em; }
+    .lede { color: var(--muted); margin: 0; max-width: 42rem; }
     p, li { color: var(--muted); }
     strong { color: var(--fg); }
-    code, pre { background: #14181e; border: 1px solid var(--line); border-radius: 8px; }
+    code, pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
     code { padding: 0.1em 0.35em; font-size: 0.9em; }
-    pre { padding: 0.9rem 1rem; overflow: auto; color: var(--fg); }
+    pre { margin: 0; padding: 0.9rem 1rem; overflow: auto; color: var(--fg); }
     a { color: var(--acc); }
-    ol { padding-left: 1.2rem; }
-    .tag { color: var(--acc); font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    ol { margin: 0; padding-left: 1.2rem; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 1rem 1.1rem;
+    }
+    .panel h2 { margin: 0 0 0.65rem; font-size: 0.95rem; color: var(--fg); font-weight: 600; }
+    .foot { grid-column: 1 / -1; margin: 0; font-size: 0.92rem; }
+    @media (max-width: 720px) {
+      main { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <p class="tag">MIT · Python stdlib · zip &amp; run</p>
-    <h1>Pulse alerts</h1>
-    <p>Copy this folder. Run your own Telegram pings on big PulseX / HEX swaps. No account with us.</p>
-    <ol>
-      <li>Clone or download <a href="https://github.com/ihelpmaybe/pulse-alerts">pulse-alerts</a></li>
-      <li>Windows: double-click <strong>SETUP.cmd</strong></li>
-      <li>Put BotFather token + chat id in <code>config.env</code></li>
-      <li>Double-click <strong>START.cmd</strong></li>
-    </ol>
-    <pre>python alert.py --dry-run --once</pre>
-    <p>That line tests the public feed with zero Telegram credentials.</p>
-    <p>Local-only kit (no Live Pages face). Not financial advice.</p>
-    <p><a href="https://github.com/ihelpmaybe/pulse-alerts">github.com/ihelpmaybe/pulse-alerts</a> · <a href="https://ihelpmaybe.github.io/">hub</a></p>
+    <header class="brand">
+      <p class="tag">MIT · Python stdlib · your machine</p>
+      <h1>Pulse alerts</h1>
+      <p class="lede">Your own Telegram pings on big PulseX / HEX swaps. Copy the folder. No account with us. Not financial advice.</p>
+    </header>
+    <section class="panel" aria-labelledby="run-h">
+      <h2 id="run-h">Run</h2>
+      <ol>
+        <li>Clone or download <a href="https://github.com/ihelpmaybe/pulse-alerts">pulse-alerts</a></li>
+        <li>Windows: double-click <strong>SETUP.cmd</strong></li>
+        <li>Put BotFather token + chat id in <code>config.env</code></li>
+        <li>Double-click <strong>START.cmd</strong></li>
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="prove-h">
+      <h2 id="prove-h">Prove the feed (no Telegram)</h2>
+      <pre>python alert.py --dry-run --once</pre>
+    </section>
+    <p class="foot"><a href="https://github.com/ihelpmaybe/pulse-alerts">github.com/ihelpmaybe/pulse-alerts</a> · <a href="https://ihelpmaybe.github.io/">hub</a> · local kit only</p>
   </main>
 </body>
 </html>
