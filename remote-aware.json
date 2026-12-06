@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "pulse-alerts",
+  "name": "Pulse alerts",
+  "visit_slug": null,
+  "public": false,
+  "repo": "https://github.com/ihelpmaybe/pulse-alerts",
+  "faces": [],
+  "health_url": null,
+  "dependabot": true,
+  "package_dirs": [],
+  "footer": false,
+  "analytics": false,
+  "sealed": false,
+  "notes": "Clone-and-run Telegram alert tool (Python, no pip). No GitHub Pages face — hub path 404 is expected. Manager should skip HTTP probes; strangers follow README SETUP.cmd."
+}
