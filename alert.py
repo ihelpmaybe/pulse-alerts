@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Pulse / HEX Telegram alerts — MIT, stdlib only.
+Pulse Automation — PulseX / HEX Telegram swap alerts (MIT, stdlib only).
 
 Job: ping a chat when a PulseX swap clears MIN_USD (optional HEX-only filter).
-Public PulseX subgraph + Telegram Bot API.
+Public PulseX subgraph + Telegram Bot API. First shipped bot in this kit.
 
   1. Copy config.example.env → config.env  (BOT_TOKEN + CHAT_ID)
   2. python alert.py --dry-run --once   # print matches, no Telegram
@@ -275,7 +275,7 @@ def main() -> int:
         return 0
 
     mode = "DRY-RUN" if dry else "LIVE"
-    print(f"pulse-alerts {mode} · min ${min_usd:g} · HEX_ONLY={hex_only} · every {poll_sec}s")
+    print(f"Pulse Automation {mode} · min ${min_usd:g} · HEX_ONLY={hex_only} · every {poll_sec}s")
     while True:
         try:
             tick()

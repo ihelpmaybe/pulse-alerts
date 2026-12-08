@@ -1,16 +1,15 @@
 # Security
 
-Pulse alerts is a local Telegram notifier. It stores `BOT_TOKEN` and `CHAT_ID` in `config.env` (gitignored).
+Pulse Automation is a local alerts / bots kit. It stores `BOT_TOKEN` and `CHAT_ID` in `config.env` (gitignored).
 
 ## Do
 
-- Keep `config.env` off git and out of screenshots.
 - Use a dedicated bot token; revoke it in BotFather if it leaks.
-- Prefer `--dry-run` when testing thresholds.
+- Keep `config.env` off git and off shared screenshots.
+- Prefer dry-run (`python alert.py --dry-run --once`) before live Telegram.
 
-## Don’t
+## Do not
 
-- Commit real tokens, chat IDs, or `.alert-state.json` with private traffic.
-- Paste seeds or wallet keys into this tool (it does not need them).
-
-Report issues privately to the repo operator.
+- Commit secrets, seeds, or private keys.
+- Ask strangers to import a key or auto-sign.
+- Treat alert thresholds as financial advice.

@@ -1,0 +1,241 @@
+/* Pulse Automation desk — tokens aligned with local kit.css (thin copy for portable repo) */
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --panel: #0c0c0c;
+  --panel-2: #141414;
+  --ink: #eceae4;
+  --muted: #8b8680;
+  --faint: #5c5854;
+  --accent: #4aab8a;
+  --line: #2a2a2a;
+  --warn: #c9a84a;
+  --radius: 12px;
+  --font: "Segoe UI", Candara, system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --nav-w: 13rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 var(--font);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--accent);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--nav-w) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 0.75rem;
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.nav-brand {
+  padding: 0.35rem 0.65rem 0.85rem;
+}
+
+.nav-brand strong {
+  display: block;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+
+.nav-brand span {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.nav button {
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  color: var(--muted);
+}
+
+.nav button:hover {
+  color: var(--ink);
+  background: var(--panel-2);
+}
+
+.nav button[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--panel-2);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.1rem 1.25rem 2rem;
+  gap: 1rem;
+}
+
+.main-head h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.main-head p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  max-width: 46rem;
+}
+
+.banner {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 0.65rem 0.85rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.banner strong {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 0.85rem 0.95rem;
+  min-width: 0;
+}
+
+.card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.card .status {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card .status.stub {
+  color: var(--faint);
+}
+
+.panel-body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.panel-body .lede {
+  margin: 0;
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.stack {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+pre.mono {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 720px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .nav-brand {
+    width: 100%;
+    padding-bottom: 0.35rem;
+  }
+}

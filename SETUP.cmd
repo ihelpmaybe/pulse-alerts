@@ -2,8 +2,8 @@
 setlocal
 cd /d "%~dp0"
 echo.
-echo  Pulse alerts — setup
-echo  --------------------
+echo  Pulse Automation — setup
+echo  ------------------------
 echo.
 
 where python >nul 2>&1

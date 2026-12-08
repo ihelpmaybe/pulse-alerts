@@ -1,13 +1,19 @@
-# Pulse alerts — speech
+# Pulse Automation — speech
 
-## Slide 1 — What it is
+Full knowledge-deck speech (one section per slide):
+`presentations/speeches/pulse-automation-knowledge.md`
 
-Pulse alerts watches public PulseX / HEX swap size and pings your Telegram when a move clears your floor. It runs on your PC. There is no shared hosted desk.
+Use that file with **`Pulse-Automation-knowledge.pptx`** (20 slides after honesty pass).
 
-## Slide 2 — Setup
+## Honesty beat (say early)
 
-Clone the repo. Run SETUP. Make a bot with BotFather. Put `BOT_TOKEN` and `CHAT_ID` in `config.env`. Prove the feed with `python alert.py --dry-run --once` before you turn Telegram on.
+Shipped today: swap `alert.py`, template, catalog, research, desk stubs, this deck.  
+Not shipped: n8n JSON, Discord webhook, extra bots, backtest engine, paid channels.
 
-## Slide 3 — Run and teach others
+## Short path (five beats)
 
-Double-click START when you want the loop. Tune dollars and pair filters in `config.example.env`. When you teach someone: dry-run first, never share tokens, and say clearly this is not financial advice.
+1. **What** — Self-host kit. One live alert script. Rest growing. Not financial advice.
+2. **First bot** — SETUP → dry-run → BotFather → START (HEX_ONLY default on).
+3. **Grow** — catalog + `_template/` + ideas (ideas ≠ shipped).
+4. **Desk** — stubs that point at docs; trades/backtest disabled.
+5. **Research** — dated sniffs; re-check before fork.

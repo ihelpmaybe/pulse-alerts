@@ -1,16 +1,18 @@
 {
   "schema": 1,
   "id": "pulse-alerts",
-  "name": "Pulse alerts",
-  "visit_slug": null,
-  "public": false,
+  "name": "Pulse Automation",
+  "visit_slug": "pulse-alerts",
+  "public": true,
   "repo": "https://github.com/ihelpmaybe/pulse-alerts",
-  "faces": [],
+  "faces": [
+    "https://ihelpmaybe.github.io/pulse-alerts/"
+  ],
   "health_url": null,
   "dependabot": true,
-  "package_dirs": [],
-  "footer": false,
-  "analytics": false,
+  "package_dirs": ["desk"],
+  "footer": true,
+  "analytics": true,
   "sealed": false,
-  "notes": "Clone-and-run Telegram alert tool (Python, no pip). No GitHub Pages face — hub path 404 is expected. Manager should skip HTTP probes; strangers follow README SETUP.cmd."
+  "notes": "Public kit landing on hub Pages. Bots stay clone-and-run on the operator machine. Desk UI is local Vite only."
 }

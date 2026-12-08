@@ -1,4 +1,5 @@
 node_modules/
+desk/dist/
 .alert-state.json
 config.env
 *.pyc
